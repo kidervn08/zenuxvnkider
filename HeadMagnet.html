@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENUXVN CONFIG</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#2a0066,#0a001a);
+    color:white;
+}
+
+/* CARD */
+.card{
+    margin:15px;
+    padding:20px;
+    border-radius:25px;
+    background:linear-gradient(145deg,#0d102b,#050816);
+    box-shadow:0 0 20px #000;
+}
+
+/* TITLE */
+.title{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+/* GAUGE */
+.gauge{
+    display:flex;
+    justify-content:space-around;
+}
+
+.circle{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    border:6px solid #222;
+    position:relative;
+}
+
+.circle span{
+    position:absolute;
+    top:35%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    background:linear-gradient(90deg,#a855f7,#6366f1);
+    color:white;
+}
+
+/* SWITCH */
+.switch{
+    width:45px;
+    height:22px;
+    background:#333;
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+}
+
+.switch::before{
+    content:"";
+    width:18px;
+    height:18px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:2px;
+    left:2px;
+    transition:0.3s;
+}
+
+.switch.active{
+    background:#a855f7;
+}
+
+.switch.active::before{
+    transform:translateX(22px);
+}
+
+/* ROW */
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+}
+
+/* SLIDER */
+input[type=range]{
+    width:100%;
+}
+
+/* FLOAT BTN */
+.float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#a855f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">📊 System Monitor</div>
+    <div class="gauge">
+        <div class="circle"><span id="cpu">35%</span></div>
+        <div class="circle"><span id="ram">60%</span></div>
+        <div class="circle"><span id="net">5%</span></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="title">🎮 Aim Control</div>
+
+    <div class="row">
+        <span>Aimlock Level</span>
+        <select id="aim">
+            <option>Nhẹ</option>
+            <option>Vừa</option>
+            <option>Cao</option>
+        </select>
+    </div>
+
+    <div class="row">
+        <span>Fix Rung</span>
+        <div class="switch" onclick="toggle(this)"></div>
+    </div>
+
+    <div class="row">
+        <span>Fix Lố</span>
+        <div class="switch" onclick="toggle(this)"></div>
+    </div>
+
+    <div class="row">
+        <span>AimFOV: <span id="fov">180</span></span>
+    </div>
+    <input type="range" min="0" max="360" value="180"
+    oninput="fov.innerText=this.value">
+
+    <div class="row">
+        <span>Regedit Touch</span>
+        <select>
+            <option>V1</option>
+            <option>V2</option>
+            <option>V3</option>
+            <option>V4</option>
+            <option>V5</option>
+        </select>
+    </div>
+</div>
+
+<div class="card">
+    <div class="title">⚡ System Boost</div>
+
+    <button class="btn" onclick="boost()">⚡ BOOST NOW</button>
+</div>
+
+<div class="float">+</div>
+
+<script>
+function toggle(el){
+    el.classList.toggle("active");
+}
+
+function boost(){
+    alert("Đã tối ưu RAM + FPS (demo)");
+}
+
+/* fake realtime */
+setInterval(()=>{
+    cpu.innerText = Math.floor(Math.random()*50+20)+"%";
+    ram.innerText = Math.floor(Math.random()*50+30)+"%";
+    net.innerText = Math.floor(Math.random()*10)+"%";
+},2000);
+</script>
+
+</body>
+</html>
